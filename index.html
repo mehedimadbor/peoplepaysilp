@@ -106,7 +106,43 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 progress{width:100%;height:10px;accent-color:var(--accent);margin:10px 0}
 th[data-s]{cursor:pointer;user-select:none}
 th.asc::after{content:" ▲";font-size:.7em}th.desc::after{content:" ▼";font-size:.7em}
-#bdlg{width:min(460px,96vw)}
+.sitem .sw{margin-left:auto;flex:none;width:36px;height:20px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.sitem .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.sitem[aria-checked=true] .sw{background:var(--accent)}
+.sitem[aria-checked=true] .sw::after{transform:translateX(16px)}
+.menuBtn{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:11px;margin-right:4px;box-shadow:var(--shadow)}
+.menuBtn svg{width:20px;height:20px}
+#sideBg{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:40}
+#sideBg.on{opacity:1;visibility:visible}
+#side{position:fixed;top:0;left:0;bottom:0;width:min(330px,88vw);background:var(--surface);color:var(--ink);border-right:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(-104%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:41;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#side.on{transform:none;visibility:visible}
+#side .sh{display:flex;align-items:center;gap:8px;padding:14px 16px;font:800 1.1rem var(--disp);border-bottom:1px solid var(--line)}
+#side .sstat{padding:10px 16px;font-size:.88rem;color:var(--muted);background:var(--s2);border-bottom:1px solid var(--line)}
+#side .sbody{overflow-y:auto;padding:6px 0 18px}
+#side .sg{padding:14px 18px 4px;font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.sitem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:10px 18px}
+.sitem svg{width:20px;height:20px;flex:none;color:var(--accent)}
+.sitem b{display:block;font-weight:600}.sitem small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+.sitem:hover,.sitem:focus-visible{background:var(--soft);outline:none}
+.sitem:disabled{opacity:.4;cursor:not-allowed;background:none}
+.nlg{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--s2)}
+.nlg .tx{white-space:pre-wrap;word-break:break-word;font-weight:600;margin-bottom:4px}
+.nlg small{display:block;color:var(--muted);margin-bottom:8px}
+#nldg{width:min(520px,96vw)}#nlBody{max-height:55vh;overflow-y:auto}
+.tpls{display:flex;flex-wrap:wrap;gap:6px}
+.tpl{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--s2)}
+.tpl button{border:0;border-radius:0;background:none;padding:4px 10px;font-size:.82rem}
+.tpl .x{padding:4px 9px;color:var(--muted)}
+.slip .lg{display:block;margin:0 auto 4px;max-width:60%;max-height:60px;filter:grayscale(1) contrast(1.3)}
+.notebtn{display:inline-flex;align-items:center;justify-content:center;gap:0;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(15,107,79,.35);transition:transform .15s,box-shadow .15s}
+.notebtn svg{width:22px;height:22px;flex:none}
+.notebtn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,107,79,.45)}
+.notebtn:active{transform:none}
+#ndlg{width:min(460px,96vw)}
+#nList{max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:var(--s2);padding:4px 8px}
+#nList .chk{padding:6px 0;border-bottom:1px solid var(--line)}#nList .chk:last-child{border-bottom:0}
+#nList small{color:var(--muted)}
+#ndlg textarea{width:100%;min-height:110px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--s2);color:var(--ink);font:inherit;resize:vertical;box-sizing:border-box}
 .chk{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink)}
 .sheet{box-sizing:border-box;width:210mm;padding:8mm;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3);margin:0 auto 14px}
 #dlg.wide{width:min(880px,96vw)}
@@ -183,6 +219,8 @@ dialog[open]{animation:pop .18s ease-out}
 #selbar b{font-variant-numeric:tabular-nums}
 #selbar button{background:color-mix(in srgb,var(--bg) 16%,transparent);color:inherit;border-color:transparent;padding:7px 12px;font-size:.88rem}
 #selbar button.primary{background:var(--accent);color:var(--accent-ink)}
+body.hasSel{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+@media(max-width:640px){#selbar{width:calc(100vw - 20px);max-width:none;padding:8px 10px;gap:6px;justify-content:flex-start}#selbar button{padding:6px 10px;font-size:.82rem}#selbar>span:first-child{margin-right:2px}body.hasSel{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}#selbar,.steps li{transition:none}}
 @media(max-width:700px){.bar{margin:0 -16px 12px}.panel.hero{padding:18px}.mini{grid-template-columns:1fr 1fr}.mini div:last-child{grid-column:1/-1}.mini b{white-space:nowrap}.steps li.now span{display:inline}.steps li.now{flex:2}}
 
@@ -200,6 +238,8 @@ dialog[open]{animation:pop .18s ease-out}
 .slip .sig{display:flex;justify-content:space-between;margin-top:26px;font-size:10.5px}
 .slip .sig div{border-top:1px solid #000;padding-top:2px;width:44%;text-align:center}
 .slip .ft{text-align:center;margin-top:8px;border-top:1px dashed #000;padding-top:4px;font-size:11px}
+.slip .nt{margin-top:6px;border:1px dashed #000;padding:3px 4px;font-size:11px;white-space:pre-wrap;word-break:break-word}
+.slip .cgn{text-align:center;margin-top:6px;font-size:9px;line-height:1.35}
 .slip .brk{page-break-after:always;break-after:page}
 
 .a4pg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:194mm;height:280mm;background:#fff}
@@ -222,7 +262,8 @@ dialog[open]{animation:pop .18s ease-out}
 <body>
 <div class="app">
  <header class="bar">
-  <div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h18v26l-3-2-3 2-3-2-3 2-3-2-3 2z"/><path d="M12 10h8M12 15h8M12 20h4"/></svg>PeoplePayslip</div>
+  <button type="button" class="menuBtn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div class="brand">PeoplePayslip</div>
   <div class="sp"></div>
   <div class="seg" id="theme" role="group" aria-label="Theme">
    <button data-t="system" title="System default" aria-pressed="true">System</button>
@@ -259,6 +300,8 @@ dialog[open]{animation:pop .18s ease-out}
      <div><label for="month">বেতনের মাস</label><input type="month" id="month"></div>
      <div><label for="paydate">পরিশোধের তারিখ</label><input type="date" id="paydate"></div>
     </div>
+    <div class="row" style="margin-top:14px"><label class="chk" for="optSig"><input type="checkbox" id="optSig" checked>স্বাক্ষরের ঘর দেখান</label><label class="chk" for="optPd"><input type="checkbox" id="optPd" checked>পরিশোধের তারিখ দেখান</label><label class="chk" for="optCg"><input type="checkbox" id="optCg" checked>কম্পিউটার জেনারেটেড লেখা</label><label class="chk" for="optNm"><input type="checkbox" id="optNm" checked>কোম্পানির নাম দেখান</label></div>
+    <div class="row" style="margin-top:12px"><span class="cap">কোম্পানির লোগো (ঐচ্ছিক):</span><button type="button" id="logoPick">লোগো বাছুন</button><button type="button" class="ghost" id="logoDel" style="display:none">লোগো সরান</button><img id="logoPrev" alt="" style="display:none;max-height:36px;border:1px solid var(--line);border-radius:6px;background:#fff"><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden></div>
     <div class="row" style="margin-top:14px"><label class="chk" for="keep"><input type="checkbox" id="keep">এই ব্রাউজারে তথ্য সংরক্ষণ রাখুন (রিফ্রেশ করলেও থাকবে)</label><button class="ghost" id="clearData">তথ্য মুছে ফেলুন</button></div>
     <p class="msg">সংরক্ষিত তথ্য শুধু এই ডিভাইসের ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না। শেয়ার্ড কম্পিউটারে এটি চালু না রাখাই ভালো।</p>
    </details>
@@ -284,12 +327,13 @@ dialog[open]{animation:pop .18s ease-out}
      <h2 style="margin:0">কর্মরত সদস্য তালিকা <span id="count" class="msg"></span></h2>
      <div class="sp"></div>
      <input type="search" id="q" placeholder="নাম, আইডি বা বিভাগ অনুসন্ধান করুন" style="max-width:230px">
+     <button class="notebtn" id="noteTop" type="button" aria-label="কাস্টম নোট যোগ করুন" title="কাস্টম নোট যোগ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
      <button id="previewBtn" disabled>প্রিন্ট প্রিভিউ</button>
      <button id="a4Btn" disabled>A4 PDF (৪টি/পাতা)</button>
      <button class="primary" id="printAll" disabled>সব প্রিন্ট করুন</button>
      <button id="printSel" disabled>নির্বাচিত প্রিন্ট করুন</button>
     </div>
-    <div class="row" style="margin-bottom:12px"><button class="ghost" id="bulkBtn" disabled>নির্বাচিতদের আয়/কর্তন সমন্বয়</button><button class="ghost" id="csvList" disabled>তালিকা CSV</button><button class="ghost" id="csvDept" disabled>বিভাগভিত্তিক রিপোর্ট CSV</button></div>
+    <div class="row" style="margin-bottom:12px"><button class="ghost" id="noteBtn" disabled>নির্বাচিতদের নোট যোগ করুন</button><button class="ghost" id="csvList" disabled>তালিকা CSV</button><button class="ghost" id="csvDept" disabled>বিভাগভিত্তিক রিপোর্ট CSV</button></div>
     <div class="chips" id="chips"></div>
     <div class="wrap">
      <table>
@@ -312,7 +356,7 @@ dialog[open]{animation:pop .18s ease-out}
    <div class="row" style="margin-top:12px"><button class="primary" id="livePrint" disabled>এই স্লিপ প্রিন্ট করুন</button><button id="liveEdit" disabled>সম্পাদনা করুন</button></div>
   </aside>
  </div>
- <div id="selbar" role="region" aria-label="নির্বাচিত সদস্য"><span><b id="sbN">0</b> জন নির্বাচিত</span><button class="primary" id="sbPrint">প্রিন্ট করুন</button><button id="sbAdj">আয়/কর্তন সমন্বয়</button><button id="sbClear">বাতিল</button></div>
+ <div id="selbar" role="region" aria-label="নির্বাচিত সদস্য"><span><b id="sbN">0</b> জন নির্বাচিত</span><span id="sbNet" style="opacity:.8;font-size:.85rem"></span><button class="primary" id="sbPrint">প্রিন্ট করুন</button><button id="sbNote">নোট যোগ করুন</button><button id="sbPrev">প্রিভিউ</button><button id="sbA4">A4 PDF</button><button id="sbCsv">CSV</button><button id="sbMore">আরও…</button><button id="sbClear">বাতিল</button></div>
  <footer class="foot">
   <a href="https://github.com/mehedimadbor" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
   <a href="https://www.facebook.com/mehedimadborr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a>
@@ -343,18 +387,6 @@ dialog[open]{animation:pop .18s ease-out}
  <div class="row"><button class="primary" id="qNext" disabled>পরের স্লিপ প্রিন্ট করুন</button><button id="qAgain" disabled>আগেরটি আবার প্রিন্ট করুন</button><button id="qStop">থামান</button></div>
  <p class="msg">প্রিন্ট ডায়ালগে Cancel করলেও পরের ধাপে চলে যায়। তাই কোনো স্লিপ বাদ গেলে “আগেরটি আবার প্রিন্ট করুন” চাপুন।</p>
 </dialog>
-<dialog id="bdlg">
- <h2 style="margin:0 0 4px">আয়/কর্তন সমন্বয়</h2>
- <p class="msg" id="bCount" style="margin:0 0 12px"></p>
- <div class="grid" style="grid-template-columns:1fr 1fr">
-  <div><label for="bType">ধরন</label><select id="bType"><option value="earn">আয় যোগ (বোনাস ইত্যাদি)</option><option value="ded">কর্তন যোগ</option></select></div>
-  <div><label for="bLabel">খাতের নাম</label><input type="text" id="bLabel" placeholder="যেমন: Eid Bonus"></div>
-  <div><label for="bMode">হিসাবের ধরন</label><select id="bMode"><option value="fixed">নির্দিষ্ট টাকা</option><option value="pct">মূল বেতনের শতাংশ (%)</option></select></div>
-  <div><label for="bAmt">পরিমাণ</label><input type="number" step="any" id="bAmt" inputmode="decimal"></div>
- </div>
- <p class="msg">নির্বাচিত প্রত্যেকের স্লিপে যোগ হবে। পরে প্রত্যেকের সম্পাদনা থেকে “মূল তথ্যে ফিরুন” করা যাবে।</p>
- <div class="row"><button class="primary" id="bApply">প্রয়োগ করুন</button><button id="bCancel">বাতিল করুন</button></div>
-</dialog>
 <dialog id="edlg">
  <h2 style="margin:0 0 12px">পে-স্লিপ সম্পাদনা</h2>
  <div class="grid">
@@ -371,11 +403,76 @@ dialog[open]{animation:pop .18s ease-out}
  <div class="row"><button class="primary" id="eSave">পরিবর্তন সংরক্ষণ করুন</button><button id="eCancel">বাতিল করুন</button><span class="sp"></span><button id="eReset">মূল তথ্যে ফিরুন</button></div>
  <p class="msg">এই পরিবর্তন শুধু বর্তমান সেশনে প্রযোজ্য, মূল ফাইল পরিবর্তন হবে না।</p>
 </dialog>
+<div id="sideBg"></div>
+<aside id="side" aria-label="মেনু" aria-hidden="true">
+ <div class="sh"><b>মেনু</b><span class="sp"></span><button type="button" class="ib" id="sideClose" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+ <div class="sstat" id="sideStat"></div>
+ <div class="sbody">
+ <div class="sg">নোট</div>
+ <button type="button" class="sitem" data-act="note" data-need="emps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M12 7v6M9 10h6"/></svg><span><b>কাস্টম নোট যোগ করুন</b><small>টিক দেওয়া বা বাছাই করা কর্মীদের স্লিপে</small></span></button>
+ <button type="button" class="sitem" data-act="notelist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span><b>সংরক্ষিত নোটের তালিকা</b><small>গ্রুপ অনুযায়ী দেখুন, বদলান বা মুছুন</small></span></button>
+ <div class="sg">প্রিন্ট</div>
+ <button type="button" class="sitem" data-act="preview" data-need="emps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>প্রিন্ট প্রিভিউ</b></span></button>
+ <button type="button" class="sitem" data-act="a4" data-need="emps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg><span><b>A4 PDF</b><small>এক পাতায় একাধিক স্লিপ</small></span></button>
+ <button type="button" class="sitem" data-act="print" data-need="emps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 01-1-1v-6a2 2 0 012-2h14a2 2 0 012 2v6a1 1 0 01-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span><b>প্রিন্ট করুন</b><small>নির্বাচিত থাকলে তাদের, নইলে সবার</small></span></button>
+ <div class="sg">নির্বাচন</div>
+ <button type="button" class="sitem" data-act="selall" data-need="emps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span><b>সবাইকে নির্বাচন করুন</b><small>তালিকায় যারা দেখা যাচ্ছে</small></span></button>
+ <button type="button" class="sitem" data-act="selnone" data-need="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span><b>নির্বাচন বাতিল</b></span></button>
+ <div class="sg">রিপোর্ট</div>
+ <button type="button" class="sitem" data-act="csv" data-need="emps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span><b>তালিকা CSV</b></span></button>
+ <button type="button" class="sitem" data-act="csvsel" data-need="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span><b>নির্বাচিতদের CSV</b></span></button>
+ <button type="button" class="sitem" data-act="csvdept" data-need="emps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span><b>বিভাগভিত্তিক রিপোর্ট CSV</b></span></button>
+ <div class="sg">পে-স্লিপের লেখা ও লোগো</div>
+ <button type="button" class="sitem" data-act="t:cg" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg><span><b>কম্পিউটার জেনারেটেড লেখা</b><small>স্লিপের নিচে ছোট করে: স্বাক্ষরের প্রয়োজন নেই</small></span><i class="sw"></i></button>
+ <button type="button" class="sitem" data-act="t:nm" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg><span><b>কোম্পানির নাম দেখান</b></span><i class="sw"></i></button>
+ <button type="button" class="sitem" data-act="t:lg" role="switch" aria-checked="true" data-need="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span><b>কোম্পানির লোগো দেখান</b></span><i class="sw"></i></button>
+ <button type="button" class="sitem" data-act="logoadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span><b>লোগো যোগ করুন (PNG/JPG)</b><small>কোম্পানির লোগো ছবি বাছুন</small></span></button>
+ <button type="button" class="sitem" data-act="logodel" data-need="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span><b>লোগো সরান</b></span></button>
+ <button type="button" class="sitem" data-act="t:sig" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span><b>স্বাক্ষরের ঘর দেখান</b></span><i class="sw"></i></button>
+ <button type="button" class="sitem" data-act="t:pd" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><b>পরিশোধের তারিখ দেখান</b></span><i class="sw"></i></button>
+ <div class="sg">ব্যাকআপ</div>
+ <button type="button" class="sitem" data-act="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span><b>ব্যাকআপ ডাউনলোড</b><small>সেটিং, নোট, টেমপ্লেট ও কর্মীর তথ্য</small></span></button>
+ <button type="button" class="sitem" data-act="restore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span><b>ব্যাকআপ থেকে ফিরিয়ে আনুন</b><small>আগের ব্যাকআপ ফাইল (.json)</small></span></button>
+ <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+ <div class="sg">ফাইল</div>
+ <button type="button" class="sitem" data-act="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span><b>নতুন ফাইল নির্বাচন</b></span></button>
+ </div>
+</aside>
+<dialog id="nldg">
+ <h2 style="margin:0 0 4px">সংরক্ষিত নোটের তালিকা</h2>
+ <p class="msg" style="margin:0 0 10px">একই লেখার নোট একসাথে গ্রুপ করে দেখানো হয়েছে।</p>
+ <div id="nlBody"></div>
+ <div class="row" style="margin-top:12px"><button id="nlAllDel">সব নোট মুছুন</button><span class="sp"></span><button class="primary" id="nlClose">বন্ধ করুন</button></div>
+</dialog>
+<dialog id="ndlg">
+ <h2 style="margin:0 0 4px">পে-স্লিপে কাস্টম নোট</h2>
+ <p class="msg" style="margin:0 0 10px">কাদের স্লিপে নোট যাবে টিক দিন, তারপর নোট লিখুন।</p>
+ <div class="row" style="margin-bottom:8px"><input type="search" id="nQ" placeholder="নাম বা আইডি দিয়ে খুঁজুন" style="flex:1;min-width:140px"><button type="button" id="nAll">সবাই</button><button type="button" id="nNone">কেউ না</button></div>
+ <div id="nList"></div>
+ <p class="msg" id="nCount" style="margin:6px 0 10px"></p>
+ <label for="nText">নোট (টিক দেওয়া প্রত্যেকের স্লিপে ছাপা হবে)</label>
+ <textarea id="nText" maxlength="300" placeholder="যেমন: ঈদ ছুটি ১০ তারিখ থেকে শুরু। সবাইকে ঈদ মোবারক।"></textarea>
+ <div class="row" style="margin:6px 0 2px"><span class="cap" style="font-size:.82rem">সংরক্ষিত টেমপ্লেট:</span><button type="button" class="ghost" id="nTplSave" style="padding:3px 10px;font-size:.82rem">এই নোট টেমপ্লেট হিসেবে রাখুন</button></div>
+ <div class="tpls" id="nTpl"></div>
+ <p class="msg" id="nInfo"></p>
+ <div class="row"><button class="primary" id="nSave">সংরক্ষণ করুন</button><button id="nClear">টিক দেওয়াদের নোট মুছুন</button><span class="sp"></span><button id="nCancel">বাতিল করুন</button></div>
+</dialog>
 <div id="printArea"></div>
 
 <script>
 const $=id=>document.getElementById(id);
 let emps=[], sel=new Set(), curList=[];
+let notes={};try{notes=JSON.parse(localStorage.getItem('slipNotes')||'{}')||{}}catch(e){notes={}}
+let OPT={sig:true,pd:true,logo:'',cg:true,nm:true,lg:true};try{const o=JSON.parse(localStorage.getItem('slipOpts')||'null');if(o)OPT=Object.assign(OPT,o)}catch(e){}
+function saveOpts(){try{localStorage.setItem('slipOpts',JSON.stringify(OPT))}catch(e){}}
+let tpls=[];try{const t=JSON.parse(localStorage.getItem('slipNoteTpl')||'[]');if(Array.isArray(t))tpls=t.filter(x=>typeof x==='string'&&x)}catch(e){}
+function saveTpls(){try{localStorage.setItem('slipNoteTpl',JSON.stringify(tpls))}catch(e){}}
+let dupIds=new Set();
+function calcDups(){const c={};emps.forEach(e=>{const k=String(e.id||e.name);c[k]=(c[k]||0)+1});dupIds=new Set(Object.keys(c).filter(k=>c[k]>1))}
+function nkey(e){const k=String(e.id||e.name);return dupIds.has(k)?k+'|'+e.name:k}
+function rekey(fn){const snap=emps.map(x=>[x,noteOf(x)]);snap.forEach(([x])=>{delete notes[nkey(x)]});fn();calcDups();snap.forEach(([x,t])=>{if(t)notes[nkey(x)]=t});saveNotes()}
+function noteOf(e){return notes[nkey(e)]||''}
+function saveNotes(){try{localStorage.setItem('slipNotes',JSON.stringify(notes))}catch(e){}}
 
 /* Settings persistence */
 function save(){try{localStorage.setItem('slipCfg',JSON.stringify({c:$('company').value,a:$('address').value,p:$('phone').value,f:$('footer').value}))}catch(e){}}
@@ -540,22 +637,24 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const money=n=>'৳ '+fmt(n);
 const hue=t=>[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 const wide=matchMedia('(min-width:980px)');
-let act=-1,dept='',dashDept='',lastAct=-2,sortK='',sortD=1;
-function visible0(){const q=$('q').value.trim().toLowerCase();return emps.map((e,i)=>({e,i})).filter(x=>(!dept||x.e.dept===dept)&&(!q||x.e.name.toLowerCase().includes(q)||x.e.id.toLowerCase().includes(q)||x.e.dept.toLowerCase().includes(q)))}
+let act=-1,noteF='',dept='',dashDept='',lastAct=-2,sortK='',sortD=1;
+function visible0(){const q=$('q').value.trim().toLowerCase();return emps.map((e,i)=>({e,i})).filter(x=>(!dept||x.e.dept===dept)&&(!noteF||(noteF==='has'?!!noteOf(x.e):!noteOf(x.e)))&&(!q||x.e.name.toLowerCase().includes(q)||x.e.id.toLowerCase().includes(q)||x.e.dept.toLowerCase().includes(q)))}
 function render(){
+ calcDups();
  const depts=[...new Set(emps.map(e=>e.dept).filter(Boolean))];
  if(dept&&!depts.includes(dept))dept='';
  const v=visible();
  if(!v.some(x=>x.i===act))act=v.length?v[0].i:-1;
- $('chips').innerHTML=depts.length>1?['',...depts].map(d=>`<button class="chip${d===dept?' on':''}" data-d="${esc(d)}">${d?esc(d):'সব বিভাগ'}</button>`).join(''):'';
- $('tb').innerHTML=v.map(({e,i})=>`<tr data-r="${i}" class="${i===act?'act':''}"><td><input type="checkbox" data-i="${i}" ${sel.has(i)?'checked':''} aria-label="নির্বাচন"></td><td><div class="who"><span class="av" style="--h:${hue(e.dept||e.name)}">${esc([...e.name.trim()][0]||'?')}</span><div><b>${esc(e.name)}</b>${e.edited?' <span class="tag">সম্পাদিত</span>':''}<small>${esc(e.id)}</small></div></div></td><td class="hm"><span class="tag" style="--h:${hue(e.dept||e.desig||'')}">${esc(e.dept||e.desig||'—')}</span></td><td class="n hm">${fmt(e.gross)}</td><td class="n hm ded">${fmt(e.tded)}</td><td class="n net">${fmt(e.net)}</td><td><div class="acts"><button class="ib" data-e="${i}" aria-label="সম্পাদনা" title="সম্পাদনা"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button><button class="ib" data-p="${i}" aria-label="প্রিন্ট" title="প্রিন্ট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 01-1-1v-6a2 2 0 012-2h14a2 2 0 012 2v6a1 1 0 01-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button></div></td></tr>`).join('');
+ if(!noteCount())noteF='';
+ $('chips').innerHTML=(depts.length>1?['',...depts].map(d=>`<button class="chip${d===dept?' on':''}" data-d="${esc(d)}">${d?esc(d):'সব বিভাগ'}</button>`).join(''):'')+noteChips();
+ $('tb').innerHTML=v.map(({e,i})=>`<tr data-r="${i}" class="${i===act?'act':''}"><td><input type="checkbox" data-i="${i}" ${sel.has(i)?'checked':''} aria-label="নির্বাচন"></td><td><div class="who"><span class="av" style="--h:${hue(e.dept||e.name)}">${esc([...e.name.trim()][0]||'?')}</span><div><b>${esc(e.name)}</b>${e.edited?' <span class="tag">সম্পাদিত</span>':''}${noteOf(e)?' <span class="tag" title="'+esc(noteOf(e))+'">নোট</span>':''}<small>${esc(e.id)}</small></div></div></td><td class="hm"><span class="tag" style="--h:${hue(e.dept||e.desig||'')}">${esc(e.dept||e.desig||'—')}</span></td><td class="n hm">${fmt(e.gross)}</td><td class="n hm ded">${fmt(e.tded)}</td><td class="n net">${fmt(e.net)}</td><td><div class="acts"><button class="ib" data-n="${i}" aria-label="নোট" title="নোট যোগ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></button><button class="ib" data-e="${i}" aria-label="সম্পাদনা" title="সম্পাদনা"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button><button class="ib" data-p="${i}" aria-label="প্রিন্ট" title="প্রিন্ট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 01-1-1v-6a2 2 0 012-2h14a2 2 0 012 2v6a1 1 0 01-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button></div></td></tr>`).join('');
  $('empty').style.display=v.length?'none':'block';
  $('count').textContent=emps.length?'('+emps.length+' জন)':'';
  $('printSel').disabled=!sel.size;
  $('printSel').textContent=sel.size?'নির্বাচিত '+sel.size+' জনের প্রিন্ট':'নির্বাচিত প্রিন্ট করুন';
  $('previewBtn').disabled=!emps.length;$('a4Btn').disabled=!emps.length;
- $('selbar').classList.toggle('on',sel.size>0);$('sbN').textContent=sel.size;$('printAll').disabled=!emps.length;updPer();
- $('bulkBtn').disabled=!sel.size;$('csvList').disabled=!emps.length;$('csvDept').disabled=!emps.length;
+ $('selbar').classList.toggle('on',sel.size>0);document.body.classList.toggle('hasSel',sel.size>0);$('sbN').textContent=sel.size;{let t=0;sel.forEach(i=>{if(emps[i])t+=emps[i].net});$('sbNet').textContent=sel.size?'· মোট নিট '+fmt(t):''}$('printAll').disabled=!emps.length;updPer();
+ $('noteBtn').disabled=!sel.size;updSide();$('csvList').disabled=!emps.length;$('csvDept').disabled=!emps.length;
  document.querySelectorAll('thead th[data-s]').forEach(t=>{t.classList.toggle('asc',t.dataset.s===sortK&&sortD>0);t.classList.toggle('desc',t.dataset.s===sortK&&sortD<0)});
  persist();
  $('previewBtn').textContent=sel.size?'প্রিন্ট প্রিভিউ ('+sel.size+' জন)':'প্রিন্ট প্রিভিউ (সবাই)';
@@ -592,13 +691,14 @@ $('depts').addEventListener('click',pickDept);$('depts').addEventListener('keydo
 ['month','company','address','phone','footer','paydate'].forEach(i=>$(i).addEventListener('input',()=>{renderLive(false);renderStats()}));
 $('q').oninput=render;
 $('all').onchange=e=>{visible().forEach(x=>e.target.checked?sel.add(x.i):sel.delete(x.i));render()};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(b){dept=b.dataset.d;render()}};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.nf!==undefined)noteF=b.dataset.nf;else dept=b.dataset.d;render()}};
 $('tb').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;e.target.checked?sel.add(+i):sel.delete(+i);render()});
 $('tb').addEventListener('click',e=>{
  if(e.target.matches('input'))return;
  const b=e.target.closest('button');
  if(b&&b.dataset.p!==undefined){printList([emps[+b.dataset.p]]);return}
- if(b&&b.dataset.e!==undefined){openEdit(+b.dataset.e);return}
+ if(b&&b.dataset.n!==undefined){openNote([+b.dataset.n]);return}
+  if(b&&b.dataset.e!==undefined){openEdit(+b.dataset.e);return}
  const tr=e.target.closest('tr');if(!tr||e.target.closest('td')===tr.firstElementChild)return;
  act=+tr.dataset.r;
  document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('act',r===tr));
@@ -606,7 +706,6 @@ $('tb').addEventListener('click',e=>{
  if(!wide.matches)openPreview([emps[act]]);
 });
 $('sbPrint').onclick=()=>$('printAll').click();
-$('sbAdj').onclick=()=>$('bulkBtn').click();
 $('sbClear').onclick=()=>{sel.clear();render()};
 $('emptyPick').onclick=()=>$('pick').click();
 $('emptySample').onclick=()=>$('sample').click();
@@ -682,21 +781,153 @@ $('csvDept').onclick=()=>{
  const t=rows.reduce((a,r)=>a.map((v,i)=>v+(r[i+1]||0)),[0,0,0,0]);
  dlCsv('PeoplePayslip-department-report.csv',[['Department','Members','Gross','Deduction','Net'],...rows,['Total',...t]]);
 };
-$('bulkBtn').onclick=()=>{$('bCount').textContent=sel.size+' জন নির্বাচিত';$('bdlg').showModal()};
-$('bCancel').onclick=()=>$('bdlg').close();
-$('bApply').onclick=()=>{
- const lab=$('bLabel').value.trim(),v=parseFloat($('bAmt').value)||0;
- if(!lab){$('bLabel').focus();return}
- if(!v){$('bAmt').focus();return}
- const k=$('bType').value,pct=$('bMode').value==='pct';
- sel.forEach(i=>{
-  const e=emps[i];if(!e.orig)e.orig=JSON.stringify(e);
-  const amt=Math.round((pct?e.basic*v/100:v)*100)/100;if(!amt)return;
-  const f=e[k].find(x=>x.label===lab);f?f.amt+=amt:e[k].push({label:lab,amt});
-  e.gross=e.basic+e.earn.reduce((t,x)=>t+x.amt,0);e.tded=e.ded.reduce((t,x)=>t+x.amt,0);e.net=e.gross-e.tded;e.edited=true;
- });
- $('bdlg').close();render();
+let noteSet=new Set(),nDirty=false;
+function common(){const v=[...noteSet].map(i=>noteOf(emps[i]));return v.length&&v.every(x=>x===v[0])?v[0]:null}
+function nRefresh(){
+ $('nCount').textContent=noteSet.size+' জন নির্বাচিত';
+ if(!nDirty){const c=common();$('nText').value=c||''}
+ const c=common();$('nInfo').textContent=(noteSet.size>1&&c===null)?'নির্বাচিতদের মধ্যে কারও আগের নোট আলাদা; নতুন নোট সংরক্ষণ করলে সবার নোট এটিই হবে।':'';
+}
+function nRender(){
+ const q=$('nQ').value.trim().toLowerCase();
+ $('nList').innerHTML=emps.map((e,i)=>({e,i})).filter(x=>!q||x.e.name.toLowerCase().includes(q)||String(x.e.id).toLowerCase().includes(q)).map(({e,i})=>`<label class="chk"><input type="checkbox" data-i="${i}" ${noteSet.has(i)?'checked':''}><span><b>${esc(e.name)}</b> <small>${esc(e.id)}${noteOf(e)?' · নোট আছে':''}</small></span></label>`).join('')||'<div class="empty">কোনো কর্মী পাওয়া যায়নি</div>';
+}
+function openNote(a){
+ if(!emps.length){alert('আগে কর্মীদের ফাইল লোড করুন বা নমুনা ডেটা লোড করুন।');return}
+ noteSet=new Set(Array.isArray(a)?a:[...sel]);nDirty=false;$('nQ').value='';
+ nRender();nRefresh();renderTpl();$('ndlg').showModal();$('nText').focus();
+}
+$('noteBtn').onclick=()=>openNote();$('sbNote').onclick=()=>openNote();$('noteTop').onclick=()=>openNote();
+$('nList').addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?noteSet.add(i):noteSet.delete(i);nRefresh()});
+$('nQ').oninput=nRender;
+$('nText').oninput=()=>{nDirty=true};
+$('nAll').onclick=()=>{emps.forEach((e,i)=>noteSet.add(i));nRender();nRefresh()};
+$('nNone').onclick=()=>{noteSet.clear();nRender();nRefresh()};
+$('nCancel').onclick=()=>$('ndlg').close();
+$('nSave').onclick=()=>{
+ if(!noteSet.size){alert('কমপক্ষে একজনকে টিক দিন।');return}
+ const t=$('nText').value.trim();
+ if(!t){$('nText').focus();return}
+ noteSet.forEach(i=>{notes[nkey(emps[i])]=t});
+ saveNotes();$('ndlg').close();render();
 };
+$('nClear').onclick=()=>{
+ if(!noteSet.size){alert('কমপক্ষে একজনকে টিক দিন।');return}
+ noteSet.forEach(i=>{delete notes[nkey(emps[i])]});
+ saveNotes();$('ndlg').close();render();
+};
+/* Side menu + notes list + selected CSV */
+function csvSel(){
+ const l=[...sel].sort((a,b)=>a-b).map(i=>emps[i]);if(!l.length)return;
+ dlCsv('PeoplePayslip-selected.csv',[['ID','Name','Department','Designation','Basic','Gross','Deduction','Net','Note'],...l.map(e=>[e.id,e.name,e.dept,e.desig,e.basic,e.gross,e.tded,e.net,noteOf(e)])]);
+}
+function openSide(){$('side').classList.add('on');setTimeout(()=>{const f=$('side').querySelector('.sitem:not(:disabled)')||$('sideClose');f&&f.focus()},60);$('sideBg').classList.add('on');$('side').setAttribute('aria-hidden','false');$('menuBtn').setAttribute('aria-expanded','true');updSide()}
+function closeSide(){const had=$('side').contains(document.activeElement);$('side').classList.remove('on');if(had&&$('menuBtn').offsetParent!==null)$('menuBtn').focus();$('sideBg').classList.remove('on');$('side').setAttribute('aria-hidden','true');$('menuBtn').setAttribute('aria-expanded','false')}
+function noteCount(){return emps.filter(e=>noteOf(e)).length}
+function updSide(){
+ const has=emps.length>0,n=sel.size;
+ $('side').querySelectorAll('.sitem[data-need]').forEach(b=>{const nd=b.dataset.need;b.disabled=nd==='sel'?!n:nd==='logo'?!OPT.logo:!has});
+ $('side').querySelectorAll('.sitem[data-act^="t:"]').forEach(b=>b.setAttribute('aria-checked',String(!!OPT[b.dataset.act.slice(2)])));
+ $('sideStat').textContent=has?(emps.length+' জন কর্মরত সদস্য · '+n+' জন নির্বাচিত · '+noteCount()+' জনের নোট আছে'):'এখনও কোনো ফাইল লোড করা হয়নি।';
+}
+function openNoteList(){
+ const g={};emps.forEach((e,i)=>{const t=noteOf(e);if(t)(g[t]||(g[t]=[])).push(i)});
+ const ks=Object.keys(g);
+ $('nlBody').innerHTML=ks.length?ks.map((t,k)=>{const ix=g[t];const names=ix.slice(0,6).map(i=>esc(emps[i].name)).join(', ')+(ix.length>6?' ও আরও '+(ix.length-6)+' জন':'');return `<div class="nlg"><div class="tx">${esc(t)}</div><small>${ix.length} জন: ${names}</small><div class="row"><button type="button" data-ed="${k}">বদলান</button><button type="button" data-rm="${k}">মুছুন</button></div></div>`}).join(''):'<div class="empty">কোনো নোট সংরক্ষিত নেই।</div>';
+ $('nlBody')._g=ks.map(t=>g[t]);
+ $('nlAllDel').disabled=!ks.length;
+ if(!$('nldg').open)$('nldg').showModal();
+}
+$('nlBody').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const g=$('nlBody')._g||[];
+ if(b.dataset.ed!==undefined){$('nldg').close();openNote(g[+b.dataset.ed])}
+ if(b.dataset.rm!==undefined){if(!confirm('এই নোটটি ওই কর্মীদের স্লিপ থেকে মুছে ফেলা হবে। নিশ্চিত?'))return;g[+b.dataset.rm].forEach(i=>{delete notes[nkey(emps[i])]});saveNotes();render();openNoteList()}
+});
+$('nlAllDel').onclick=()=>{if(!confirm('সবার নোট মুছে ফেলা হবে। নিশ্চিত?'))return;emps.forEach(e=>{delete notes[nkey(e)]});saveNotes();$('nldg').close();render()};
+$('nlClose').onclick=()=>$('nldg').close();
+$('menuBtn').onclick=openSide;$('sideClose').onclick=closeSide;$('sideBg').onclick=closeSide;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('on'))closeSide()});
+const ACT={
+ note:()=>openNote(),notelist:openNoteList,
+ preview:()=>$('previewBtn').click(),a4:()=>$('a4Btn').click(),print:()=>$('printAll').click(),
+ selall:()=>{visible().forEach(({i})=>sel.add(i));render()},selnone:()=>{sel.clear();render()},
+ csv:()=>$('csvList').click(),backup:doBackup,restore:()=>$('restoreFile').click(),csvsel:csvSel,csvdept:()=>$('csvDept').click(),pick:()=>$('pick').click()
+};
+$('side').addEventListener('click',e=>{
+ const b=e.target.closest('.sitem');if(!b||b.disabled)return;const a=b.dataset.act;
+ if(a.startsWith('t:')){const k=a.slice(2);OPT[k]=!OPT[k];saveOpts();applyOpts();renderLive(false);return}
+ if(a==='logoadd'){$('logoFile').click();return}
+ if(a==='logodel'){OPT.logo='';saveOpts();applyOpts();renderLive(false);return}
+ closeSide();const f=ACT[a];f&&f();
+});
+
+/* Templates, note filter, options, backup */
+function noteChips(){
+ if(!noteCount()&&!noteF)return '';
+ const c=(v,l,m)=>`<button class="chip${noteF===v?' on':''}" data-nf="${v}"${m?' style="margin-left:10px"':''}>${l}</button>`;
+ return c('','নোট: সব',1)+c('has','নোট আছে')+c('none','নোট নেই');
+}
+function renderTpl(){
+ $('nTpl').innerHTML=tpls.length?tpls.map((t,k)=>`<span class="tpl"><button type="button" data-t="${k}" title="${esc(t)}">${esc([...t].slice(0,26).join('')+([...t].length>26?'…':''))}</button><button type="button" class="x" data-x="${k}" aria-label="টেমপ্লেট মুছুন">×</button></span>`).join(''):'<span class="msg" style="margin:0">এখনও কোনো টেমপ্লেট নেই।</span>';
+}
+$('nTpl').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t!==undefined){$('nText').value=tpls[+b.dataset.t];nDirty=true;$('nText').focus()}
+ if(b.dataset.x!==undefined){tpls.splice(+b.dataset.x,1);saveTpls();renderTpl()}
+});
+$('nTplSave').onclick=()=>{
+ const t=$('nText').value.trim();if(!t){$('nText').focus();return}
+ if(!tpls.includes(t)){tpls.unshift(t);tpls=tpls.slice(0,20);saveTpls()}
+ renderTpl();
+};
+function applyOpts(){
+ $('optSig').checked=!!OPT.sig;$('optPd').checked=!!OPT.pd;$('optCg').checked=!!OPT.cg;$('optNm').checked=!!OPT.nm;updSide();
+ $('logoPrev').style.display=OPT.logo?'':'none';$('logoDel').style.display=OPT.logo?'':'none';
+ if(OPT.logo)$('logoPrev').src=OPT.logo;
+}
+$('optSig').onchange=()=>{OPT.sig=$('optSig').checked;saveOpts();applyOpts();renderLive(false)};
+$('optPd').onchange=()=>{OPT.pd=$('optPd').checked;saveOpts();applyOpts();renderLive(false)};
+$('optCg').onchange=()=>{OPT.cg=$('optCg').checked;saveOpts();applyOpts();renderLive(false)};
+$('optNm').onchange=()=>{OPT.nm=$('optNm').checked;saveOpts();applyOpts();renderLive(false)};
+$('logoPick').onclick=()=>$('logoFile').click();
+$('logoDel').onclick=()=>{OPT.logo='';saveOpts();applyOpts();renderLive(false)};
+$('logoFile').onchange=e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ const img=new Image(),u=URL.createObjectURL(f);
+ img.onload=()=>{
+  const m=Math.min(1,320/img.width,120/img.height),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.width*m));c.height=Math.max(1,Math.round(img.height*m));
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  URL.revokeObjectURL(u);OPT.logo=c.toDataURL('image/png');OPT.lg=true;saveOpts();applyOpts();renderLive(false);
+ };
+ img.onerror=()=>{URL.revokeObjectURL(u);alert('ছবিটি পড়া যায়নি। PNG বা JPG ছবি দিন।')};
+ img.src=u;
+};
+applyOpts();
+function doBackup(){
+ const data={app:'PeoplePayslip',v:1,saved:new Date().toISOString(),cfg:{c:$('company').value,a:$('address').value,p:$('phone').value,f:$('footer').value},opts:OPT,notes,tpls,emps};
+ const bl=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(bl);a.download='PeoplePayslip-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('restoreFile').onchange=e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{
+  let d;try{d=JSON.parse(r.result)}catch(x){alert('ফাইলটি সঠিক ব্যাকআপ নয়।');return}
+  if(!d||d.app!=='PeoplePayslip'){alert('এটি PeoplePayslip-এর ব্যাকআপ ফাইল নয়।');return}
+  if(!confirm('ব্যাকআপ থেকে ফিরিয়ে আনলে বর্তমান সেটিং, নোট, টেমপ্লেট ও কর্মীর তথ্য বদলে যাবে। নিশ্চিত?'))return;
+  if(d.cfg){$('company').value=d.cfg.c||$('company').value;$('address').value=d.cfg.a||'';$('phone').value=d.cfg.p||'';if(d.cfg.f!=null)$('footer').value=d.cfg.f;save()}
+  if(d.opts&&typeof d.opts==='object'){OPT=Object.assign({sig:true,pd:true,logo:'',cg:true,nm:true,lg:true},d.opts);saveOpts();applyOpts()}
+  if(d.notes&&typeof d.notes==='object'&&!Array.isArray(d.notes)){notes={};Object.keys(d.notes).forEach(k=>{if(typeof d.notes[k]==='string'&&d.notes[k])notes[k]=d.notes[k]});saveNotes()}
+  if(Array.isArray(d.tpls)){tpls=d.tpls.filter(x=>typeof x==='string'&&x).slice(0,20);saveTpls()}
+  if(Array.isArray(d.emps)&&d.emps.every(x=>x&&typeof x.name==='string')){emps=d.emps;sel=new Set();act=-1}
+  render();status('ব্যাকআপ থেকে তথ্য ফিরিয়ে আনা হয়েছে।');
+ };
+ r.readAsText(f);
+};
+$('sbPrev').onclick=()=>$('previewBtn').click();$('sbA4').onclick=()=>$('a4Btn').click();$('sbCsv').onclick=csvSel;$('sbMore').onclick=openSide;
+
 function persist(){try{if($('keep').checked)localStorage.setItem('slipData',JSON.stringify(emps))}catch(e){}}
 $('keep').onchange=()=>{try{localStorage.setItem('slipKeep',$('keep').checked?'1':'');if($('keep').checked)persist();else localStorage.removeItem('slipData')}catch(e){}};
 $('clearData').onclick=()=>{
@@ -733,13 +964,15 @@ $('eSave').onclick=()=>{
  const name=$('eName').value.trim();
  if(!name){$('eName').focus();return}
  if(!e.orig)e.orig=JSON.stringify(e);
+ rekey(()=>{
  e.id=$('eId').value.trim()||e.id;e.name=name;e.desig=$('eDesig').value.trim();e.dept=$('eDept').value.trim();
  e.basic=parseFloat($('eBasic').value)||0;e.remark=$('eRemark').value.trim();
  e.earn=readLines($('eEarn'));e.ded=readLines($('eDed'));
  e.gross=e.basic+e.earn.reduce((t,x)=>t+x.amt,0);e.tded=e.ded.reduce((t,x)=>t+x.amt,0);e.net=e.gross-e.tded;e.edited=true;
+ });
  $('edlg').close();act=editI;render();
 };
-$('eReset').onclick=()=>{const e=emps[editI];if(!e||!e.orig)return;const o=JSON.parse(e.orig);Object.assign(e,o);e.orig=null;e.edited=false;$('edlg').close();render()};
+$('eReset').onclick=()=>{const e=emps[editI];if(!e||!e.orig)return;const o=JSON.parse(e.orig);rekey(()=>{Object.assign(e,o);e.orig=null;e.edited=false});$('edlg').close();render()};
 $('eCancel').onclick=()=>$('edlg').close();
 $('liveEdit').onclick=()=>act>=0&&openEdit(act);
 
@@ -766,7 +999,8 @@ function slip(e){
  const earn=[{label:'Basic Salary',amt:e.basic},...e.earn].filter(x=>x.amt);
  const ded=e.ded;
  return `<div class="slip">
- <div class="c co">${esc($('company').value)}</div>
+ ${OPT.logo&&OPT.lg?`<img class="lg" src="${OPT.logo}" alt="">`:''}
+ ${OPT.nm?`<div class="c co">${esc($('company').value)}</div>`:''}
  ${$('address').value?`<div class="c">${esc($('address').value)}</div>`:''}
  ${$('phone').value.trim()?`<div class="c">ফোন: ${esc($('phone').value.trim())}</div>`:''}
  <div class="c t">বেতন বিবরণী</div>
@@ -785,9 +1019,11 @@ function slip(e){
  <div class="r tot"><span>মোট কর্তন</span><span>${fmt(e.tded)}</span></div>
  <div class="netbox r"><span>নিট বেতন</span><span>${fmt(e.net)}</span></div>
  ${e.remark?`<div>মন্তব্য: ${esc(e.remark)}</div>`:''}
- <div class="r"><span>পরিশোধের তারিখ</span><span>${esc(pdate())}</span></div>
- <div class="sig"><div>কর্মরত সদস্যের স্বাক্ষর</div><div>কর্তৃপক্ষের স্বাক্ষর</div></div>
+ ${noteOf(e)?`<div class="nt">${esc(noteOf(e))}</div>`:''}
+ ${OPT.pd?`<div class="r"><span>পরিশোধের তারিখ</span><span>${esc(pdate())}</span></div>`:''}
+ ${OPT.sig?`<div class="sig"><div>কর্মরত সদস্যের স্বাক্ষর</div><div>কর্তৃপক্ষের স্বাক্ষর</div></div>`:''}
  ${$('footer').value.trim()?`<div class="ft">${esc($('footer').value.trim())}</div>`:''}
+ ${OPT.cg?`<div class="cgn">এটি একটি কম্পিউটার জেনারেটেড পে-স্লিপ, স্বাক্ষরের প্রয়োজন নেই।<br>(Computer generated pay slip. Signature not required.)</div>`:''}
  </div>`;
 }
 function printList(list){
